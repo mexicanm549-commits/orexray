@@ -9,8 +9,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-      - run: sh gradlew build
+      - name: build mod
+        run: |
+          for z in *.zip; do [ -f "$z" ] && unzip -o -q "$z"; done
+          f=$(find . -name gradlew -type f | head -n 1)
+          if [ -z "$f" ]; then echo "gradlew не найден, в репозитории есть:"; find . -not -path './.git*'; exit 1; fi
+          cd "$(dirname "$f")"
+          sh gradlew build
       - uses: actions/upload-artifact@v4
         with:
           name: orexray
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
