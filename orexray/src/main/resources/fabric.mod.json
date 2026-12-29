@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "orexray",
+  "version": "${version}",
+  "name": "Ore X-Ray",
+  "description": "Подсветка руды сквозь стены",
+  "environment": "client",
+  "entrypoints": { "client": ["com.orexray.OreXrayClient"] },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
